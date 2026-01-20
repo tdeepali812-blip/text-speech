@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text to Speech — Beginner Friendly</title>
+    <!-- Google Font for nicer UI (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Link to the stylesheet -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Simple centered container for the app -->
+    <div class="container">
+      <h1><span class="logo-emoji">🔊</span> Text to Speech Converter</h1>
+
+      <!-- Textarea where the user types the text to speak -->
+      <label for="textToConvert" class="label">Enter text</label>
+      <textarea id="textToConvert" placeholder="Type your text here..." rows="6"></textarea>
+
+      <!-- Buttons: Play, Stop and Clear. Easy to understand names. -->
+      <div class="controls">
+        <button id="playBtn">Play</button>
+  <button id="stopBtn" data-variant="secondary">Stop</button>
+  <button id="clearBtn" data-variant="secondary">Clear</button>
+      </div>
+
+      <!-- Voice selection and simple sliders for rate and pitch -->
+      <div class="options">
+        <div class="option-row">
+          <label for="voiceSelect">Voice:</label>
+          <select id="voiceSelect" class="fullwidth"> <!-- populated by JavaScript -->
+            <option value="">Loading voices...</option>
+          </select>
+        </div>
+
+        <div class="option-row">
+          <label for="rate">Rate: <span id="rateValue">1</span></label>
+          <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+        </div>
+
+        <div class="option-row">
+          <label for="pitch">Pitch: <span id="pitchValue">1</span></label>
+          <input id="pitch" type="range" min="0" max="2" step="0.1" value="1">
+        </div>
+      </div>
+
+      <!-- Area to show simple messages or errors. aria-live helps screen readers. -->
+      <p id="errorMsg" aria-live="polite"></p>
+    </div>
+
+    <script src="script.js"></script>
+       <title>Simple Dynamic Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f7fc;
+      margin: 0;
+    }
+    #cardContainer {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      width: 200px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: box-shadow 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    #modalBackdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    #modalBackdrop img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+      box-shadow: 0 0 15px black;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cardContainer"></div>
+
+  <div id="modalBackdrop">
+    <img id="modalImage" src="" alt="Large view" />
+  </div>
+
+  <script>
+    const cardData = [
+      { title: "Blue Kids Set", description: "Click card to show image",imageUrl: "bluekidset.jpg" },  
+      { title: "Green Kids Set", description: "Click card to show image", imageUrl: "greenkidset.jpg" },
+      { title: "Yellow P Set Kids", description: "Click card to show image", imageUrl: "yellowpsetkis.jpg" },
+      {title:"yellow kids set",description:"click card to show image",imageUrl:"yellowsetkid.jpg"},
+    ];
+
+    const container = document.getElementById('cardContainer');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalImage = document.getElementById('modalImage');
+
+    cardData.forEach(card => {
+      const cardElem = document.createElement('div');
+      cardElem.className = 'card';
+      cardElem.innerHTML = `
+        <img src="${card.imageUrl}" alt="${card.title}">
+        <h3>${card.title}</h3>
+        <p>${card.description}</p>
+      `;
+      cardElem.addEventListener('click', () => {
+        modalImage.src = card.imageUrl;
+        modalBackdrop.style.display = 'flex';
+      });
+      container.appendChild(cardElem);
+    });
+
+    modalBackdrop.addEventListener('click', () => {
+      modalBackdrop.style.display = 'none';
+      modalImage.src = '';
+    });
+  </script>
+
+
+  </body>
+</html>
